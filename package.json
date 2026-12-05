@@ -1,0 +1,23 @@
+{
+  "name": "patitas-isw2",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "jest",
+    "test:coverage": "jest --coverage --coverageReporters=json-summary --coverageReporters=lcov"
+  },
+  "jest": {
+    "testMatch": [
+      "**/Test/**/*.test.js"
+    ],
+    "collectCoverageFrom": [
+      "api/**/*.js",
+      "sw.js",
+      "Test/**/*.js",
+      "!**/node_modules/**"
+    ]
+  },
+  "devDependencies": {
+    "jest": "^29.7.0"
+  }
+}
