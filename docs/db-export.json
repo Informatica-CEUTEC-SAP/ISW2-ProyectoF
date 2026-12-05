@@ -1,0 +1,114 @@
+{
+  "generado_at": "2026-12-05T01:20:36Z",
+  "motor": "postgres",
+  "tablas": [
+    {
+      "nombre": "citas",
+      "filas": 1,
+      "columnas": [
+        { "nombre": "id", "tipo": "uuid", "pk": true, "nulo": false },
+        { "nombre": "mascota_id", "tipo": "uuid", "pk": false, "nulo": false },
+        { "nombre": "veterinaria_id", "tipo": "uuid", "pk": false, "nulo": false },
+        { "nombre": "fecha_cita", "tipo": "timestamp with time zone", "pk": false, "nulo": false },
+        { "nombre": "motivo", "tipo": "text", "pk": false, "nulo": false },
+        { "nombre": "estado", "tipo": "text", "pk": false, "nulo": false },
+        { "nombre": "created_at", "tipo": "timestamp with time zone", "pk": false, "nulo": true }
+      ],
+      "indices": [
+        "citas_pkey",
+        "idx_citas_fecha"
+      ],
+      "relaciones": [
+        { "columna": "veterinaria_id", "referencia": "veterinarias.id" },
+        { "columna": "mascota_id", "referencia": "mascotas.id" }
+      ],
+      "politicas_rls": [
+        "Usuarios gestionan citas de sus mascotas"
+      ]
+    },
+    {
+      "nombre": "cuidados_preventivos",
+      "filas": 1,
+      "columnas": [
+        { "nombre": "id", "tipo": "uuid", "pk": true, "nulo": false },
+        { "nombre": "mascota_id", "tipo": "uuid", "pk": false, "nulo": false },
+        { "nombre": "tipo_cuidado", "tipo": "text", "pk": false, "nulo": false },
+        { "nombre": "fecha_ultimo", "tipo": "date", "pk": false, "nulo": false },
+        { "nombre": "proxima_fecha", "tipo": "date", "pk": false, "nulo": true },
+        { "nombre": "observaciones", "tipo": "text", "pk": false, "nulo": true },
+        { "nombre": "created_at", "tipo": "timestamp with time zone", "pk": false, "nulo": true }
+      ],
+      "indices": [
+        "cuidados_preventivos_pkey"
+      ],
+      "relaciones": [
+        { "columna": "mascota_id", "referencia": "mascotas.id" }
+      ],
+      "politicas_rls": [
+        "Usuarios gestionan cuidados de sus mascotas"
+      ]
+    },
+    {
+      "nombre": "mascotas",
+      "filas": 3,
+      "columnas": [
+        { "nombre": "id", "tipo": "uuid", "pk": true, "nulo": false },
+        { "nombre": "user_id", "tipo": "uuid", "pk": false, "nulo": true },
+        { "nombre": "nombre", "tipo": "text", "pk": false, "nulo": false },
+        { "nombre": "especie", "tipo": "text", "pk": false, "nulo": false },
+        { "nombre": "raza", "tipo": "text", "pk": false, "nulo": true },
+        { "nombre": "fecha_nacimiento", "tipo": "date", "pk": false, "nulo": true },
+        { "nombre": "created_at", "tipo": "timestamp with time zone", "pk": false, "nulo": true }
+      ],
+      "indices": [
+        "mascotas_pkey",
+        "idx_mascotas_nombre"
+      ],
+      "relaciones": [],
+      "politicas_rls": [
+        "Usuarios gestionan sus mascotas"
+      ]
+    },
+    {
+      "nombre": "vacunas",
+      "filas": 2,
+      "columnas": [
+        { "nombre": "id", "tipo": "uuid", "pk": true, "nulo": false },
+        { "nombre": "mascota_id", "tipo": "uuid", "pk": false, "nulo": true },
+        { "nombre": "nombre_vacuna", "tipo": "text", "pk": false, "nulo": false },
+        { "nombre": "fecha_aplicacion", "tipo": "date", "pk": false, "nulo": false },
+        { "nombre": "proxima_dosis", "tipo": "date", "pk": false, "nulo": true },
+        { "nombre": "notas", "tipo": "text", "pk": false, "nulo": true }
+      ],
+      "indices": [
+        "vacunas_pkey"
+      ],
+      "relaciones": [
+        { "columna": "mascota_id", "referencia": "mascotas.id" }
+      ],
+      "politicas_rls": [
+        "Usuarios gestionan vacunas de sus mascotas"
+      ]
+    },
+    {
+      "nombre": "veterinarias",
+      "filas": 3,
+      "columnas": [
+        { "nombre": "id", "tipo": "uuid", "pk": true, "nulo": false },
+        { "nombre": "nombre", "tipo": "text", "pk": false, "nulo": false },
+        { "nombre": "ciudad", "tipo": "text", "pk": false, "nulo": false },
+        { "nombre": "direccion", "tipo": "text", "pk": false, "nulo": true },
+        { "nombre": "telefono", "tipo": "text", "pk": false, "nulo": true },
+        { "nombre": "emergencias_24h", "tipo": "boolean", "pk": false, "nulo": true },
+        { "nombre": "created_at", "tipo": "timestamp with time zone", "pk": false, "nulo": true }
+      ],
+      "indices": [
+        "veterinarias_pkey"
+      ],
+      "relaciones": [],
+      "politicas_rls": [
+        "Lectura publica de veterinarias"
+      ]
+    }
+  ]
+}
