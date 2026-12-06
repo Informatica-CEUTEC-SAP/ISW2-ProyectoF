@@ -11,9 +11,7 @@
       "**/Test/**/*.test.js"
     ],
     "collectCoverageFrom": [
-      "api/**/*.js",
-      "sw.js",
-      "Test/**/*.js",
+      "src/**/*.js",
       "!**/node_modules/**"
     ]
   },
