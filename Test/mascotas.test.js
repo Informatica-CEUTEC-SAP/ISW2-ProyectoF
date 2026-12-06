@@ -1,13 +1,4 @@
-function formatearEdadMascota(meses) {
-  if (meses === 0) return 'Recién nacido';
-  if (meses < 12) return `${meses} meses`;
-  const anios = Math.floor(meses / 12);
-  return anios === 1 ? '1 año' : `${anios} años`;
-}
-
-function validarNombreMascota(nombre) {
-  return typeof nombre === 'string' && nombre.trim().length >= 2;
-}
+const { formatearEdadMascota, validarNombreMascota } = require('../src/mascotas');
 
 describe('Pruebas unitarias de Patitas - Gestión de mascotas', () => {
   test('formatea edad de 0 meses como Recién nacido', () => {
@@ -20,6 +11,10 @@ describe('Pruebas unitarias de Patitas - Gestión de mascotas', () => {
 
   test('formatea edad de 12 meses como 1 año', () => {
     expect(formatearEdadMascota(12)).toBe('1 año');
+  });
+
+  test('formatea edad mayor a 1 año en años plurales', () => {
+    expect(formatearEdadMascota(24)).toBe('2 años');
   });
 
   test('rechaza nombres vacíos o con solo espacios', () => {
